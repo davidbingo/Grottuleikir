@@ -1,0 +1,7 @@
+{
+  "name": "leikir-grottu",
+  "private": true,
+  "type": "module",
+  "scripts": { "update": "node scripts/scrape.mjs" },
+  "dependencies": { "linkedom": "0.18.5" }
+}

@@ -1,0 +1,25 @@
+{
+  "siteUrl": "",
+  "notify": { "server": "https://ntfy.sh" },
+  "kids": [
+    { "name": "Lovísa Davíðsdóttir Scheving", "playerId": 50804 },
+    { "name": "Birgir Davíðsson Scheving", "playerId": 71133 }
+  ],
+  "teams": [
+    {
+      "key": "mfl-kvk", "label": "Mfl. kvenna", "teamId": 5182, "order": 1,
+      "comps": [7025676],
+      "discover": { "queries": ["Besta deild kvenna", "Lengjubikar kvenna", "Mjólkurbikar kvenna"], "match": "kvenna" }
+    },
+    {
+      "key": "mfl-kk", "label": "Mfl. karla", "teamId": 6031, "order": 2,
+      "comps": [7025540],
+      "discover": { "queries": ["Lengjudeild karla", "Lengjubikar karla", "Mjólkurbikar karla", "Fótbolti.net"], "match": "karla|Mjólkurbikar|Fótbolti" }
+    },
+    {
+      "key": "2fl-kk", "label": "2. fl. karla", "teamId": 7362, "order": 3,
+      "comps": [8399117, 7017126],
+      "discover": { "queries": ["2. flokkur karla"], "match": "2\\. flokkur karla" }
+    }
+  ]
+}
