@@ -1,0 +1,45 @@
+name: Uppfæra leiki af ksi.is
+
+on:
+  schedule:
+    # Á 20 mínútna fresti kl. 7–23 að íslenskum tíma (UTC). GitHub getur seinkað keyrslum um nokkrar mínútur.
+    - cron: '*/20 7-23 * * *'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'Sækja öll mót, líka gömul'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Sækja gögn
+        run: node scripts/scrape.mjs
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          FULL: ${{ inputs.full && '1' || '' }}
+      - name: Vista breytingar
+        run: |
+          if git diff --quiet data.json; then echo "Engin breyting"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -m "Uppfærð gögn af ksi.is"
+          git push
