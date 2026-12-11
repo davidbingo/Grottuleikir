@@ -8,7 +8,7 @@
   "teams": [
     {
       "key": "mfl-kvk", "label": "Mfl. kvenna", "teamId": 5182, "order": 1,
-      "comps": [7025676],
+      "comps": [7025676, 8479467],
       "discover": { "queries": ["Besta deild kvenna", "Lengjubikar kvenna", "Mjólkurbikar kvenna"], "match": "kvenna" }
     },
     {
