@@ -52,7 +52,7 @@ async function discover() {
         for (const c of P.parseSearch(doc)) {
           if (t.comps.includes(c.id) || !re.test(c.name)) continue;
           const key = `${t.key}:${c.id}`, last = data.checked[key];
-          if (last && now - new Date(last) < hours(20) continue; // athuga aftur eftir viku (dregið í riðla síðar)
+          if (last && now - new Date(last) < hours(20)) continue; // athuga aftur eftir viku (dregið í riðla síðar)
           const ov = await get(`/oll-mot/mot?id=${c.id}&banner-tab=overview`);
           if (!ov) continue;
           data.checked[key] = now.toISOString();
